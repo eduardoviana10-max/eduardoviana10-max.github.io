@@ -58,7 +58,7 @@ a{color:inherit}
 .ctx small{display:block;margin-top:36px;color:var(--mut);font-size:17px;max-width:52ch}
 
 /* projetos */
-.hz{position:relative;overflow:hidden;background:color-mix(in srgb,var(--bg2) 75%,transparent)}
+.hz{position:relative;overflow:hidden;overflow:clip;background:color-mix(in srgb,var(--bg2) 75%,transparent)}
 .hz-head{padding:12vh 0 5vh}
 .hz-head h2{font-size:clamp(40px,7vw,104px);line-height:.92}
 .hz-head p{color:var(--mut);margin:18px 0 0;max-width:52ch}
@@ -102,3 +102,14 @@ a{color:inherit}
 .lang{position:fixed;left:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);z-index:45;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--rule);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .25s,background .25s}
 .lang:hover{border-color:var(--b);background:color-mix(in srgb,var(--bg2) 85%,transparent)}
 .lang svg{display:block;border-radius:2px;flex:none}
+
+/* setas e barra dos projetos: só no modo com rolagem lateral */
+.hz-nav{display:none}
+.hz-pin .hz-nav{display:flex;align-items:center;gap:14px;margin-top:18px}
+.hz-nav button{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--ink);font:700 20px/1 var(--f);cursor:pointer;transition:border-color .25s,background .25s,opacity .25s}
+.hz-nav button:hover:not(:disabled){border-color:var(--b);background:color-mix(in srgb,var(--b) 18%,transparent)}
+.hz-nav button:disabled{opacity:.3;cursor:default}
+.hz-pin:not(.moved) .hz-next{animation:nudge 1.6s ease-in-out infinite;border-color:var(--b)}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.hz-bar{flex:1;min-width:120px;height:3px;border-radius:3px;background:var(--rule);overflow:hidden}
+.hz-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transform-origin:0 50%;transform:scaleX(0)}

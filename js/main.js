@@ -73,8 +73,9 @@ if (!window.gsap || !window.ScrollTrigger || RM) { showWords(); return; }
 gsap.registerPlugin(ScrollTrigger);
 
 /* rolagem suave (Lenis) sincronizada ao ticker do GSAP */
+let L = null;
 if (window.Lenis) {
-  const L = new Lenis({ lerp: .09 });
+  L = new Lenis({ lerp: .09 });
   L.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => L.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -106,9 +107,41 @@ ScrollTrigger.matchMedia({
     const hzEl = document.getElementById('projetos');
     hzEl.classList.add('hz-pin');
     const tr = document.getElementById('track'), dist = () => Math.max(0, tr.scrollWidth - innerWidth);
-    const hz = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#projetos', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+    const nav = hzEl.querySelector('.hz-nav'), bar = nav.querySelector('.hz-bar i'), prev = nav.querySelector('.hz-prev'), next = nav.querySelector('.hz-next');
+    const sync = s => {
+      bar.style.transform = `scaleX(${s.progress})`;
+      prev.disabled = s.progress < .01; next.disabled = s.progress > .99;
+      hzEl.classList.toggle('moved', s.progress > .02);
+    };
+    const hz = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#projetos', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: sync, onRefresh: sync } });
+    /* a rolagem da página move a fileira 1:1, então ir a um cartão é rolar até start + posição dele */
+    const toY = y => (L ? L.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' }));
+    const go = dir => {
+      const st = hz.scrollTrigger, x = scrollY - st.start, pad = parseFloat(getComputedStyle(tr).paddingLeft), d = dist();
+      const stops = [...tr.children].map(c => Math.min(d, Math.max(0, c.offsetLeft - pad)));
+      let t = dir > 0 ? stops.find(v => v > x + 8) : stops.slice().reverse().find(v => v < x - 8);
+      if (t === undefined) t = dir > 0 ? d : 0;
+      toY(st.start + t);
+    };
+    const onPrev = () => go(-1), onNext = () => go(1);
+    prev.addEventListener('click', onPrev); next.addEventListener('click', onNext);
+    /* arraste lateral do touchpad e Shift + roda também andam pelos projetos */
+    let goal = null, goalT;
+    const onWheel = e => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault(); e.stopPropagation(); /* o Lenis ouve a roda na janela e zeraria o deslocamento lateral */
+      /* soma os toques num alvo próprio: chamadas seguidas ao scrollTo não acumulam sozinhas */
+      goal = Math.min(ScrollTrigger.maxScroll(window), Math.max(0, (goal ?? scrollY) + dx));
+      clearTimeout(goalT); goalT = setTimeout(() => (goal = null), 250);
+      if (L) L.scrollTo(goal); else scrollTo(0, goal);
+    };
+    hzEl.addEventListener('wheel', onWheel, { passive: false });
+    /* foco ou scrollIntoView podem rolar a seção por dentro (overflow escondido ainda rola): trava em 0 */
+    const onInnerScroll = () => { if (hzEl.scrollLeft) hzEl.scrollLeft = 0; };
+    hzEl.addEventListener('scroll', onInnerScroll);
     gsap.utils.toArray('.pn').forEach(p => gsap.from(p.children, { y: 40, opacity: 0, stagger: .06, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: p, containerAnimation: hz, start: 'left 85%' } }));
-    return () => hzEl.classList.remove('hz-pin');
+    return () => { hzEl.classList.remove('hz-pin', 'moved'); prev.removeEventListener('click', onPrev); next.removeEventListener('click', onNext); hzEl.removeEventListener('wheel', onWheel); hzEl.removeEventListener('scroll', onInnerScroll); };
   },
   '(max-width:767px)': () => {
     gsap.to('#ctx .wd', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#ctx', start: 'top 75%', end: 'bottom 60%', scrub: true } });
