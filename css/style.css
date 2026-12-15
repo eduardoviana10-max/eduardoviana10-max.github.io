@@ -81,13 +81,23 @@ a{color:inherit}
 .pn.ft{border-color:transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,var(--a),var(--b)) border-box}
 .pn.ft h3{background:linear-gradient(90deg,#7d93ff,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .pn.ft .st{background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
-@media(min-width:1200px){.pn.ft{grid-column:span 2}}
+/* desktop: fileira de cartões que rola para o lado (carrossel nativo, com setas) */
+@media(min-width:768px){
+  .hz-head{display:flex;align-items:end;justify-content:space-between;gap:32px;padding:clamp(64px,10vh,120px) clamp(18px,4vw,56px) clamp(16px,4vh,48px);max-width:none;margin:0}
+  .hz-head h2{font-size:clamp(40px,min(7vw,12vh),104px)}
+  .hz-head p{margin:0;max-width:40ch;font-size:16px}
+  .hz-nav{display:flex;align-items:center;gap:14px;margin-top:18px}
+  .track{display:flex;max-width:none;margin:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(18px,4vw,56px);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--b) 70%,transparent) transparent;padding-bottom:clamp(28px,8vh,80px)}
+  .pn{width:min(78vw,520px);flex:none;scroll-snap-align:start}
+  .pn.ft{width:min(84vw,640px)}
+  .hz:not(.moved) .hz-next{border-color:var(--b)}
+}
 /* desktop com animação (classe posta pelo JS): fileira fixada que anda para o lado, sempre cabendo na altura da tela */
 .hz.hz-pin{height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:center}
 .hz-pin .hz-head{display:flex;align-items:end;justify-content:space-between;gap:32px;padding:clamp(64px,10vh,120px) clamp(18px,4vw,56px) clamp(16px,4vh,48px);max-width:none;margin:0}
 .hz-pin .hz-head h2{font-size:clamp(40px,min(7vw,12vh),104px)}
 .hz-pin .hz-head p{margin:0;max-width:40ch;font-size:16px}
-.hz-pin .track{display:flex;width:max-content;max-width:none;margin:0;padding-bottom:clamp(20px,6vh,72px)}
+.hz-pin .track{display:flex;width:max-content;max-width:none;margin:0;overflow:visible;scroll-snap-type:none;padding-bottom:clamp(20px,6vh,72px)}
 .hz-pin .pn{width:min(78vw,520px);flex:none;min-height:min(58vh,520px)}
 .hz-pin .pn.ft{width:min(84vw,640px)}
 @media(max-height:820px){
@@ -104,8 +114,7 @@ a{color:inherit}
 .lang svg{display:block;border-radius:2px;flex:none}
 
 /* setas e barra dos projetos: só no modo com rolagem lateral */
-.hz-nav{display:none}
-.hz-pin .hz-nav{display:flex;align-items:center;gap:14px;margin-top:18px}
+@media(max-width:767px){.hz-nav{display:none}}
 .hz-nav button{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--ink);font:700 20px/1 var(--f);cursor:pointer;transition:border-color .25s,background .25s,opacity .25s}
 .hz-nav button:hover:not(:disabled){border-color:var(--b);background:color-mix(in srgb,var(--b) 18%,transparent)}
 .hz-nav button:disabled{opacity:.3;cursor:default}

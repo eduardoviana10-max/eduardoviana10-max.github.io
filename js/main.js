@@ -69,6 +69,33 @@ function startGL() {
 }
 startGL();
 
+/* projetos: setas e barra. Sem animação (ou sem GSAP) a fileira rola por conta própria (carrossel nativo);
+   com animação, o bloco fixado mais abaixo registra pinnedGo e as setas passam a rolar a página. */
+const hzEl = document.getElementById('projetos'), tr = document.getElementById('track');
+const nav = hzEl.querySelector('.hz-nav'), bar = nav.querySelector('.hz-bar i'), prev = nav.querySelector('.hz-prev'), next = nav.querySelector('.hz-next');
+let pinnedGo = null;
+const setNav = p => {
+  bar.style.transform = `scaleX(${p})`;
+  prev.disabled = p < .01; next.disabled = p > .99;
+  hzEl.classList.toggle('moved', p > .02);
+};
+const syncRow = () => {
+  if (pinnedGo) return;
+  const max = tr.scrollWidth - tr.clientWidth;
+  setNav(max > 0 ? tr.scrollLeft / max : 1);
+};
+const goRow = dir => {
+  const pad = parseFloat(getComputedStyle(tr).paddingLeft), base = tr.getBoundingClientRect().left;
+  const offs = [...tr.children].map(c => c.getBoundingClientRect().left - base - pad);
+  const d = dir > 0 ? offs.find(v => v > 8) : offs.slice().reverse().find(v => v < -8);
+  tr.scrollBy({ left: d ?? dir * tr.clientWidth, behavior: 'smooth' });
+};
+prev.addEventListener('click', () => (pinnedGo ? pinnedGo(-1) : goRow(-1)));
+next.addEventListener('click', () => (pinnedGo ? pinnedGo(1) : goRow(1)));
+tr.addEventListener('scroll', syncRow, { passive: true });
+addEventListener('resize', syncRow);
+syncRow();
+
 if (!window.gsap || !window.ScrollTrigger || RM) { showWords(); return; }
 gsap.registerPlugin(ScrollTrigger);
 
@@ -104,15 +131,10 @@ ScrollTrigger.matchMedia({
       .to('#ctx .wd', { opacity: 1, stagger: .1, ease: 'none' })
       .from('#ctx small', { opacity: 0, y: 20 }, '-=.1');
     /* projetos: rolagem horizontal fixada */
-    const hzEl = document.getElementById('projetos');
     hzEl.classList.add('hz-pin');
-    const tr = document.getElementById('track'), dist = () => Math.max(0, tr.scrollWidth - innerWidth);
-    const nav = hzEl.querySelector('.hz-nav'), bar = nav.querySelector('.hz-bar i'), prev = nav.querySelector('.hz-prev'), next = nav.querySelector('.hz-next');
-    const sync = s => {
-      bar.style.transform = `scaleX(${s.progress})`;
-      prev.disabled = s.progress < .01; next.disabled = s.progress > .99;
-      hzEl.classList.toggle('moved', s.progress > .02);
-    };
+    tr.scrollLeft = 0;
+    const dist = () => Math.max(0, tr.scrollWidth - innerWidth);
+    const sync = s => setNav(s.progress);
     const hz = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#projetos', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: sync, onRefresh: sync } });
     /* a rolagem da página move a fileira 1:1, então ir a um cartão é rolar até start + posição dele */
     const toY = y => (L ? L.scrollTo(y, { duration: 1.1 }) : scrollTo({ top: y, behavior: 'smooth' }));
@@ -123,8 +145,7 @@ ScrollTrigger.matchMedia({
       if (t === undefined) t = dir > 0 ? d : 0;
       toY(st.start + t);
     };
-    const onPrev = () => go(-1), onNext = () => go(1);
-    prev.addEventListener('click', onPrev); next.addEventListener('click', onNext);
+    pinnedGo = go;
     /* arraste lateral do touchpad e Shift + roda também andam pelos projetos */
     let goal = null, goalT;
     const onWheel = e => {
@@ -141,7 +162,7 @@ ScrollTrigger.matchMedia({
     const onInnerScroll = () => { if (hzEl.scrollLeft) hzEl.scrollLeft = 0; };
     hzEl.addEventListener('scroll', onInnerScroll);
     gsap.utils.toArray('.pn').forEach(p => gsap.from(p.children, { y: 40, opacity: 0, stagger: .06, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: p, containerAnimation: hz, start: 'left 85%' } }));
-    return () => { hzEl.classList.remove('hz-pin', 'moved'); prev.removeEventListener('click', onPrev); next.removeEventListener('click', onNext); hzEl.removeEventListener('wheel', onWheel); hzEl.removeEventListener('scroll', onInnerScroll); };
+    return () => { pinnedGo = null; hzEl.classList.remove('hz-pin', 'moved'); requestAnimationFrame(syncRow); hzEl.removeEventListener('wheel', onWheel); hzEl.removeEventListener('scroll', onInnerScroll); };
   },
   '(max-width:767px)': () => {
     gsap.to('#ctx .wd', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#ctx', start: 'top 75%', end: 'bottom 60%', scrub: true } });
