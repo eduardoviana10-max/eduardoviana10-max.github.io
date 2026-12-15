@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eduardo Viana — Dados e CRO</title>
-<meta name="description" content="Portfólio de Eduardo Viana, estagiário de Dados e CRO no time de Aquisição da Contabilizei e estudante de Ciência de Dados na FIAP. Experimentação, medição e análise.">
+<meta name="description" content="Portfólio de Eduardo Viana, estagiário de Dados e CRO no time de Aquisição da Contabilizei e estudante de Ciência de Dados na FIAP. Experimentação, medição, modelagem preditiva e machine learning.">
 <meta name="theme-color" content="#0a0d22">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Eduardo Viana — Dados e CRO">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
   <div class="w">
     <h1 aria-label="Eduardo Viana"><span class="split l1">Eduardo</span><br><span class="split l2">Viana</span></h1>
     <div class="row">
-      <p id="hsub"><b>Estagiário de Dados e CRO na Contabilizei.</b> Time de Aquisição, em São Paulo, desde março de 2026. Estudo Ciência de Dados na FIAP. Experimentação, medição e análise para decidir o que fica no site, e por quê.</p>
+      <p id="hsub"><b>Estagiário de Dados e CRO na Contabilizei</b>, no time de Aquisição, em São Paulo, desde março de 2026. Estudo Ciência de Dados na FIAP e faço projetos de modelagem preditiva, análise de dados e machine learning.</p>
       <div class="leg" aria-hidden="true"><span class="la">Controle</span><span class="lb">Variante</span></div>
     </div>
   </div>
@@ -55,7 +55,7 @@
       <h3>Darwin</h3>
       <span class="st">Em uso pelo time</span>
       <p class="q">Como o time acompanha dezenas de testes sem abrir a VWO um por um?</p>
-      <p class="d">Construí do zero, em Google Apps Script, o dashboard de testes A/B do time, com dados direto da API da VWO. Mais de 60 testes linkados, lidos por etapa do funil: MQL, SQL e venda.</p>
+      <p class="d">O acompanhamento dos testes era uma planilha atualizada à mão. Automatizei esse trabalho e construí do zero, em Google Apps Script, o dashboard de testes A/B do time, com dados direto da API da VWO: mais de 60 testes linkados, lidos por etapa do funil (MQL, SQL e venda).</p>
       <div class="tg"><span>Apps Script</span><span>API da VWO</span><span>BigQuery</span></div>
     </article>
 
@@ -90,7 +90,7 @@
       <p class="wh">Contabilizei, web analytics</p>
       <h3>Tagueamento e camada de dados</h3>
       <p class="q">Os números que usamos para decidir estão medidos do jeito certo?</p>
-      <p class="d">Mapeamento de eventos na camada de dados, criação de tags, acionadores e variáveis no GTM, conversões de Google Ads e Meta Ads e eventos ligados ao GA4. Inclui o mapa de eventos do emissor web Conti.Notas V2.</p>
+      <p class="d">Mapeamento de eventos na camada de dados, criação de tags, acionadores e variáveis no GTM, conversões de Google Ads e Meta Ads e eventos ligados ao GA4. Inclui o mapa de eventos de um emissor de notas fiscais na web.</p>
       <div class="tg"><span>GTM</span><span>GA4</span><span>dataLayer</span><span>Google Ads</span><span>Meta Ads</span></div>
     </article>
 
@@ -104,10 +104,10 @@
 
     <article class="pn b">
       <p class="wh">Contabilizei, CRO</p>
-      <h3>Saída do MEI</h3>
-      <p class="q">Vale um teste A/B numa página com pouco tráfego?</p>
-      <p class="d">Título sazonal, com gatilho de virada de ano, para a página de desenquadramento de MEI para ME. Com pouco tráfego, um A/B levaria tempo demais para dar resposta: a decisão foi publicar e acompanhar a métrica.</p>
-      <div class="tg"><span>Briefing de CRO</span><span>BigQuery</span></div>
+      <h3>Calculadora estatística</h3>
+      <p class="q">Quanto tempo um teste A/B precisa rodar para dar uma resposta confiável?</p>
+      <p class="d">Calculadora que estima a duração de um teste a partir do número de visitantes da página e da taxa de conversão em cada etapa do funil: MQL, SQL e venda. Antes de o teste começar, ela mostra se dá para decidir pela venda ou se é melhor usar uma métrica mais alta no funil, considerando confiança, poder estatístico e a menor melhoria que o teste consegue detectar (MDE).</p>
+      <div class="tg"><span>Estatística</span><span>Tamanho de amostra</span><span>MDE</span><span>Testes A/B</span></div>
     </article>
 
   </div>
@@ -116,9 +116,9 @@
 <section class="tl" id="tl" aria-labelledby="tl-t"><div class="w">
   <h2 id="tl-t" aria-label="Ferramentas"><span class="split">Ferramentas</span></h2>
   <div class="tg4" id="tools">
-    <div class="tc"><h3>Experimentação</h3><ul><li>VWO</li><li>Testes A/B</li><li>Briefing e priorização</li></ul></div>
+    <div class="tc"><h3>Experimentação</h3><ul><li>VWO</li><li>Testes A/B</li><li>Briefing e priorização</li><li>Tamanho de amostra e MDE</li></ul></div>
     <div class="tc"><h3>Medição</h3><ul><li>Google Tag Manager: tags, acionadores, variáveis</li><li>GA4</li><li>Camada de dados</li><li>Conversões de Ads</li></ul></div>
-    <div class="tc"><h3>Dados e ML</h3><ul><li>Python: pandas, NumPy, scikit-learn, matplotlib</li><li>Árvores de decisão</li><li>Simulação Monte Carlo</li><li>BigQuery e SQL</li></ul></div>
+    <div class="tc"><h3>Dados e ML</h3><ul><li>Python: pandas, NumPy, scikit-learn, matplotlib</li><li>Modelagem preditiva</li><li>Árvores de decisão</li><li>Simulação Monte Carlo</li><li>BigQuery e SQL</li></ul></div>
     <div class="tc"><h3>Automação</h3><ul><li>Google Apps Script</li><li>APIs REST</li><li>HubSpot</li><li>Trello</li></ul></div>
   </div>
   <div class="lgs"><b>Idiomas</b><span>Português nativo</span><span>Inglês intermediário</span><span>Japonês intermediário, já dei aula</span></div>
@@ -143,6 +143,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>
