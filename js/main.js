@@ -103,9 +103,12 @@ ScrollTrigger.matchMedia({
       .to('#ctx .wd', { opacity: 1, stagger: .1, ease: 'none' })
       .from('#ctx small', { opacity: 0, y: 20 }, '-=.1');
     /* projetos: rolagem horizontal fixada */
+    const hzEl = document.getElementById('projetos');
+    hzEl.classList.add('hz-pin');
     const tr = document.getElementById('track'), dist = () => Math.max(0, tr.scrollWidth - innerWidth);
     const hz = gsap.to(tr, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#projetos', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
     gsap.utils.toArray('.pn').forEach(p => gsap.from(p.children, { y: 40, opacity: 0, stagger: .06, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: p, containerAnimation: hz, start: 'left 85%' } }));
+    return () => hzEl.classList.remove('hz-pin');
   },
   '(max-width:767px)': () => {
     gsap.to('#ctx .wd', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '#ctx', start: 'top 75%', end: 'bottom 60%', scrub: true } });
