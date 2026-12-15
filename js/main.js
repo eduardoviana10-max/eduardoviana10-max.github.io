@@ -212,12 +212,14 @@ if (matchMedia('(pointer:fine) and (min-width:900px)').matches) {
     });
     c.addEventListener('pointerleave', () => gsap.to(c, { rotateX: 0, rotateY: 0, duration: .7, ease: 'power3.out' }));
   });
-  const m = document.getElementById('mag'), ms = m.querySelector('span');
-  m.addEventListener('pointermove', e => {
-    const r = m.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
-    gsap.to(m, { x: dx * .4, y: dy * .4, duration: .5, ease: 'power3.out' });
-    gsap.to(ms, { x: dx * .15, y: dy * .15, duration: .5, ease: 'power3.out' });
+  document.querySelectorAll('.mag').forEach(m => {
+    const ms = m.querySelector('svg');
+    m.addEventListener('pointermove', e => {
+      const r = m.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+      gsap.to(m, { x: dx * .4, y: dy * .4, duration: .5, ease: 'power3.out' });
+      gsap.to(ms, { x: dx * .15, y: dy * .15, duration: .5, ease: 'power3.out' });
+    });
+    m.addEventListener('pointerleave', () => gsap.to([m, ms], { x: 0, y: 0, duration: .9, ease: 'elastic.out(1,.35)' }));
   });
-  m.addEventListener('pointerleave', () => gsap.to([m, ms], { x: 0, y: 0, duration: .9, ease: 'elastic.out(1,.35)' }));
 }
 })();

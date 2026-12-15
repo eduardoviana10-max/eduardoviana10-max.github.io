@@ -122,3 +122,49 @@ a{color:inherit}
 @keyframes nudge{50%{transform:translateX(5px)}}
 .hz-bar{flex:1;min-width:120px;height:3px;border-radius:3px;background:var(--rule);overflow:hidden}
 .hz-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transform-origin:0 50%;transform:scaleX(0)}
+
+/* ferramentas: ícone + título colorido + linha de apoio, itens em etiquetas */
+.tl{padding:18vh 0}
+.tl h2{font-size:clamp(40px,7vw,104px);line-height:.92;margin-bottom:6vh}
+.tg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(14px,1.6vw,22px)}
+.tc{--c:var(--a);--c2:#8fa2ff;background:var(--bg);border:1px solid var(--rule);border-radius:22px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:16px;transition:border-color .3s,background .3s}
+.tc:nth-child(even){--c:var(--b);--c2:var(--b)}
+.tc:hover{background:var(--bg2);border-color:color-mix(in srgb,var(--c) 55%,var(--rule))}
+.tc .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;line-height:1;background:color-mix(in srgb,var(--c) 18%,transparent);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.tc h3{font-size:24px;margin:0;color:var(--c2)}
+.tc .sub{margin:-10px 0 0;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tc ul{list-style:none;padding:16px 0 0;margin:0;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--rule)}
+.tc li{font-size:14px;font-weight:500;color:var(--ink);padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid var(--rule)}
+
+/* idiomas: bandeira + nome + nível */
+.lgs{display:flex;flex-wrap:wrap;gap:12px;margin-top:6vh;align-items:center}
+.lgs>b{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-right:8px}
+.lg{display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:999px;border:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.lg svg{flex:none;width:30px;height:21px;border-radius:4px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
+.lg b{font-weight:700}
+.lg small{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+
+/* contato */
+.end{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:16vh 0}
+.glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle at 35% 50%,color-mix(in srgb,var(--a) 55%,transparent),transparent 55%),radial-gradient(circle at 65% 50%,color-mix(in srgb,var(--b) 50%,transparent),transparent 55%);filter:blur(60px);opacity:.55}
+.end .w{position:relative}
+.end h2{font-size:clamp(48px,10vw,160px);line-height:.88;font-weight:900;letter-spacing:-.05em}
+.end h2 .l2{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.end p{color:var(--mut);margin:24px auto 48px;max-width:44ch;font-size:clamp(17px,1.4vw,19px)}
+.cts{display:flex;justify-content:center;align-items:flex-end;gap:clamp(20px,4vw,48px)}
+.ct{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.ct .bub{position:relative;display:grid;place-items:center;width:clamp(68px,7vw,88px);aspect-ratio:1;border-radius:50%;border:1px solid var(--rule);background:color-mix(in srgb,var(--bg2) 85%,transparent);transition:border-color .3s,background .3s,box-shadow .3s}
+.ct .bub svg{width:42%;height:42%;fill:currentColor}
+.ct:hover .bub,.ct:focus-visible .bub{border-color:var(--b);background:color-mix(in srgb,var(--b) 16%,var(--bg2))}
+.ct>span:last-child{font-size:14px;font-weight:700}
+.end .ct small{display:block;margin:2px 0 0;font-weight:400;color:var(--mut);font-size:12px}
+/* LinkedIn em destaque: bolinha maior, azul do LinkedIn, com anel pulsando */
+.ct.li .bub{width:clamp(116px,12vw,148px);border:0;background:radial-gradient(circle at 30% 25%,#3b8fe0,#0a66c2 60%,#084d94);color:#fff;box-shadow:0 18px 50px -10px color-mix(in srgb,#0a66c2 70%,transparent)}
+.ct.li .bub svg{width:44%;height:44%}
+.ct.li .bub::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1.5px solid color-mix(in srgb,#3b8fe0 70%,transparent);animation:ping 2.4s ease-out infinite}
+@keyframes ping{from{transform:scale(.92);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.ct.li:hover .bub{box-shadow:0 22px 60px -8px color-mix(in srgb,#0a66c2 90%,transparent)}
+.ct.li>span:last-child{font-size:16px}
+.end .mailto{margin:36px auto 0;font-size:15px;color:var(--mut)}
+.mailto a{color:var(--ink);text-underline-offset:4px}
+.end small{display:block;margin-top:48px;font-size:13px;color:var(--mut)}
