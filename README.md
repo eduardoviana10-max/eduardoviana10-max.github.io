@@ -18,6 +18,7 @@ e abra http://localhost:5173.
 - **Projetos:** cada cartão é um `<article class="pn">` dentro de `#track` no `index.html`. `a` deixa o título azul,
   `b` magenta, e `ft` marca o cartão em destaque (borda em gradiente, mais largo).
 - **Ferramentas e idiomas:** seção `#tl` no `index.html`.
+- **Inglês:** `en/index.html` é a versão em inglês, com o mesmo CSS e JS. Ao mudar um texto, mude nas duas páginas.
 - **Animações:** `js/main.js`. Tudo respeita `prefers-reduced-motion`.
 
 Para testar as animações num computador com "reduzir movimento" ligado, abra com `?motion=1`.

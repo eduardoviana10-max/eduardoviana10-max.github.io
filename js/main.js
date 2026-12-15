@@ -8,9 +8,9 @@ document.querySelectorAll('.split').forEach(el => {
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = [...t].map(c => `<span class="ch">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
 });
-const cp = document.getElementById('ctxp'), ct = cp.textContent;
+const cp = document.getElementById('ctxp'), ct = cp.textContent, hlw = new RegExp(cp.dataset.hl || 'depois');
 cp.setAttribute('aria-label', ct);
-cp.innerHTML = ct.split(' ').map(w => `<span class="wd${/depois/.test(w) ? ' hl' : ''}" aria-hidden="true">${w}</span>`).join(' ');
+cp.innerHTML = ct.split(' ').map(w => `<span class="wd${hlw.test(w) ? ' hl' : ''}" aria-hidden="true">${w}</span>`).join(' ');
 const showWords = () => document.querySelectorAll('.wd').forEach(w => (w.style.opacity = 1));
 
 /* 3D: partículas que nascem num fluxo só e se dividem em controle e variante */

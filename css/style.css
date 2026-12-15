@@ -121,3 +121,8 @@ a{color:inherit}
 .links a{color:var(--mut)}
 .links a:hover{color:var(--ink)}
 .end small{display:block;margin-top:48px;font-size:13px;color:var(--mut)}
+
+/* troca de idioma: canto inferior esquerdo, fora da barra (o blend da barra inverteria as cores da bandeira) */
+.lang{position:fixed;left:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);z-index:45;display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--rule);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .25s,background .25s}
+.lang:hover{border-color:var(--b);background:color-mix(in srgb,var(--bg2) 85%,transparent)}
+.lang svg{display:block;border-radius:2px;flex:none}
